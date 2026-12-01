@@ -13,6 +13,11 @@ java.targetCompatibility = JavaVersion.VERSION_25
 //  neoForge()
 //}
 
+// 专用服务端没有字体渲染，Loom 会把 Mojang 的 FreeType 包当作 Maven Central 依赖。
+configurations.compileClasspath {
+    exclude(group = "org.lwjgl", module = "lwjgl-freetype")
+}
+
 repositories {
     maven("https://maven.neoforged.net/releases/")
 }

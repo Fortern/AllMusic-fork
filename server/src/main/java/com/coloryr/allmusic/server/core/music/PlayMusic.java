@@ -50,7 +50,7 @@ public class PlayMusic {
     /**
      * 当前歌曲信息
      */
-    public static SongInfoObj nowPlayMusic;
+    public static volatile SongInfoObj nowPlayMusic;
     /**
      * 当前歌词信息
      */
@@ -58,7 +58,7 @@ public class PlayMusic {
     /**
      * 播放链接
      */
-    public static String url;
+    public static volatile String url;
     /**
      * 错误次数
      */
@@ -312,6 +312,11 @@ public class PlayMusic {
                 return;
             }
             playList.add(info);
+            try {
+                api.onQueued(info);
+            } catch (RuntimeException e) {
+                AllMusic.log.data("[AllMusic] " + api.getId() + " 入队预处理失败：" + e.getMessage());
+            }
             if (!AllMusic.getConfig().muteAddMessage) {
                 if (AllMusic.getConfig().showInBar) {
                     String data = AllMusic.getMessage().musicPlay.addMusic

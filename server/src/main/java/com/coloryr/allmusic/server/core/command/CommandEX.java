@@ -284,17 +284,13 @@ public class CommandEX {
                     !AllMusic.side.checkPermission(sender, PermissionList.PERMISSION_ADD_MUSIC))
                 AllMusic.side.sendMessage(sender, AllMusic.getMessage().command.noPer);
             else {
-                switch (AllMusic.getConfig().defaultAddMusic) {
-                    case 1:
-                        searchMusic(sender, name, args);
-                        break;
-                    case 0:
-                    default:
-                        if (args.length == 1) {
-                            SaveTask.task(() -> addMusic(sender, name, AllMusic.getConfig().defaultApi, args[0]));
-                        } else if (args.length == 2) {
-                            SaveTask.task(() -> addMusic(sender, name, args[0], args[1]));
-                        }
+                boolean explicitApi = args.length == 2 && AllMusic.MUSIC_APIS.containsKey(args[0]);
+                if (AllMusic.getConfig().defaultAddMusic == 1 && !explicitApi) {
+                    searchMusic(sender, name, args);
+                } else if (args.length == 1) {
+                    SaveTask.task(() -> addMusic(sender, name, AllMusic.getConfig().defaultApi, args[0]));
+                } else if (args.length == 2) {
+                    SaveTask.task(() -> addMusic(sender, name, args[0], args[1]));
                 }
             }
         } catch (Exception e) {
@@ -312,6 +308,7 @@ public class CommandEX {
      */
     private static List<String> getSearchTabList(String name) {
         List<String> list = new ArrayList<>(search);
+        list.addAll(AllMusic.MUSIC_APIS.keySet());
         SearchPageObj obj = MusicSearch.getSearch(name);
         if (obj != null) {
             for (int a = 1; a <= obj.getIndex(); a++) {
@@ -332,6 +329,7 @@ public class CommandEX {
         List<String> arguments = new ArrayList<>();
         if (arg.length == 0) {
             arguments.addAll(normal);
+            arguments.addAll(AllMusic.MUSIC_APIS.keySet());
             if (checkAdmin(sender, name)) {
                 arguments.addAll(admin);
             }
@@ -341,6 +339,7 @@ public class CommandEX {
         } else {
             if (arg[0] == null || arg[0].isEmpty() || arg.length == 1) {
                 arguments.addAll(normal);
+                arguments.addAll(AllMusic.MUSIC_APIS.keySet());
                 if (checkAdmin(sender, name)) {
                     arguments.addAll(admin);
                 }

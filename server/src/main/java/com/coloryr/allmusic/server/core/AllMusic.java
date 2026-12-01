@@ -18,13 +18,11 @@ import com.coloryr.allmusic.server.core.utils.MusicApiLoader;
 import com.coloryr.allmusic.server.core.utils.StringReplacer;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 
 import java.io.*;
-import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.*;
@@ -253,17 +251,7 @@ public class AllMusic {
      * 保存Cookie
      */
     public static void saveCookie() {
-        try {
-            String data = gson.toJson(cookie);
-            FileOutputStream out = new FileOutputStream(cookieFile);
-            OutputStreamWriter write = new OutputStreamWriter(
-                    out, StandardCharsets.UTF_8);
-            write.write(data);
-            write.close();
-        } catch (Exception e) {
-            log.data("<light_purple>[AllMusic]<red>配置文件cookie.json保存错误");
-            e.printStackTrace();
-        }
+        MusicHttpClient.replaceCookies(cookie);
     }
 
     /**
@@ -301,6 +289,9 @@ public class AllMusic {
      */
     public static void stop() {
         isRun = false;
+        for (IMusicApi api : MUSIC_APIS.values()) {
+            api.stop();
+        }
         PlayRuntime.stop();
         SaveTask.stop();
         side.sendStop();
@@ -334,17 +325,7 @@ public class AllMusic {
                 log.data("<light_purple>[AllMusic]<red>语言文件版本号错误，运行可能会发生问题，请删除后重载");
             }
 
-            reader = new InputStreamReader(Files.newInputStream(cookieFile.toPath()), StandardCharsets.UTF_8);
-            bf = new BufferedReader(reader);
-            Type listType = new TypeToken<ArrayList<CookieObj>>() {
-            }.getType();
-            cookie = gson.fromJson(bf, listType);
-            bf.close();
-            reader.close();
-            if (cookie == null) {
-                cookie = new ArrayList<>();
-                saveCookie();
-            }
+            MusicHttpClient.loadCookies(cookieFile.toPath());
 
             log.data("<light_purple>[AllMusic]<yellow>当前插件配置文件版本为：" + configVersion
                     + "，你的配置文件版本为：" + config.version);

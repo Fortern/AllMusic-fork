@@ -246,6 +246,7 @@ public class PlayRuntime {
                     HudUtils.sendHudTime();
                     HudUtils.sendHudLyricData();
                     AllMusic.side.sendHudUtilsAll();
+                    PlayMusic.url = null;
                     PlayMusic.nowPlayMusic = PlayMusic.remove(0);
                     if (AllMusic.side.onMusicPlay(PlayMusic.nowPlayMusic)) {
                         AllMusic.side.broadcastInTask(AllMusic.getMessage().musicPlay.cancel);
@@ -256,12 +257,18 @@ public class PlayRuntime {
 
                     IMusicApi api = AllMusic.MUSIC_APIS.get(PlayMusic.nowPlayMusic.getApi());
 
-                    PlayMusic.url = PlayMusic.nowPlayMusic.getPlayerUrl() == null ?
-                            api.getPlayUrl(PlayMusic.nowPlayMusic.getId()) :
-                            PlayMusic.nowPlayMusic.getPlayerUrl();
+                    String failure = AllMusic.getMessage().musicPlay.emptyCanPlay
+                            .replace(ARG.musicId, PlayMusic.nowPlayMusic.getId());
+                    try {
+                        PlayMusic.url = PlayMusic.nowPlayMusic.getPlayerUrl() == null ?
+                                api.getPlayUrl(PlayMusic.nowPlayMusic.getId()) :
+                                PlayMusic.nowPlayMusic.getPlayerUrl();
+                    } catch (IMusicApi.PlayUnavailable e) {
+                        failure = "[AllMusic] " + TextUtils.escapeVar(e.getMessage());
+                        AllMusic.log.data(failure);
+                    }
                     if (PlayMusic.url == null) {
-                        String data = AllMusic.getMessage().musicPlay.emptyCanPlay;
-                        AllMusic.side.broadcastInTask(data.replace(ARG.musicId, PlayMusic.nowPlayMusic.getId()));
+                        AllMusic.side.broadcastInTask(failure);
                         PlayMusic.nowPlayMusic = null;
                         continue;
                     }

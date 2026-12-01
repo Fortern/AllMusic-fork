@@ -29,7 +29,7 @@ dependencies {
 tasks.register("buildServer") {
     group = "build"
     dependsOn(rootProject.subprojects.filter { it.path.startsWith(":server:") }
-        .map { it.tasks.named("build") })
+        .map { "${it.path}:build" })
 }
 
 tasks {
