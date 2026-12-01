@@ -3,9 +3,7 @@
 ![AllMusic](https://socialify.git.ci/Coloryr/AllMusic/image?description=1&font=Inter&forks=1&logo=https%3A%2F%2Fgithub.com%2FColoryr%2FAllMusic%2Fblob%2Fmain%2Fserver%2Fneoforge_26_1%2Fsrc%2Fmain%2Fresources%2Ficon.png%3Fraw%3Dtrue&name=1&owner=1&pattern=Signal&stargazers=1&theme=Auto)
 
 ![](https://img.shields.io/badge/Version-4.2.9-blue?style=for-the-badge)
-![](https://img.shields.io/github/actions/workflow/status/Coloryr/AllMusic/client.yml?style=for-the-badge)
-![](https://img.shields.io/github/actions/workflow/status/Coloryr/AllMusic/server.yml?style=for-the-badge)
-![](https://img.shields.io/github/actions/workflow/status/Coloryr/AllMusic/onejar.yml?style=for-the-badge)
+[![服务端构建](https://img.shields.io/github/actions/workflow/status/Fortern/AllMusic-fork/server.yml?style=for-the-badge)](https://github.com/Fortern/AllMusic-fork/actions/workflows/server.yml)
 ![](https://img.shields.io/github/license/Coloryr/AllMusic?style=for-the-badge)
 
 </div>

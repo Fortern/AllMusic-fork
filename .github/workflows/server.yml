@@ -37,7 +37,7 @@ jobs:
       - name: build
         shell: cmd
         run: |
-          gradlew :server:buildServer
+          gradlew --configure-on-demand :server:buildServer
       - name: update
         uses: actions/upload-artifact@v4
         with:
